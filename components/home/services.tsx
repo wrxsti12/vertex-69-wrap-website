@@ -1,34 +1,29 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
-import { Palette, Shield, Sparkles, ArrowRight } from 'lucide-react'
+import { Palette, Sparkles, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const services = [
   {
     icon: Palette,
-    title: 'Color Wrap',
-    subtitle: '改色包膜',
-    description: '百種顏色任君挑選，KSG、3M、LNPPF、膜研所等原廠膜料，為愛車打造專屬車色。',
-    href: '/pricing',
+    title: 'Wrap Film',
+    subtitle: '貼膜',
+    description: '改色膜、犀牛皮保護膜、全車彩貼，KSG、3M、LNPPF、膜研所等原廠膜料，為愛車打造專屬車色與防護。',
+    href: '/services/wrap',
     plan: 'wrap',
-  },
-  {
-    icon: Shield,
-    title: 'Rhino Skin PPF',
-    subtitle: '犀牛皮保護膜',
-    description: '透明／消光／改色犀牛皮，抵禦石飛彈、刮痕與日曬，保護原廠烤漆歷久如新。',
-    href: '/pricing',
-    plan: 'ppf',
+    image: '/brand/service-wrap.jpg',
   },
   {
     icon: Sparkles,
     title: 'Detailing & Coating',
-    subtitle: '美容 / 鍍膜',
+    subtitle: '鍍膜',
     description: '一般打蠟到單雙層鍍膜，從外觀到內裝，由內到外煥然一新。',
-    href: '/pricing',
+    href: '/pricing#coating',
     plan: 'detailing',
+    image: '/brand/service-coating.jpg',
   },
 ]
 
@@ -81,12 +76,12 @@ export function Services() {
               isVisible && 'animate-fade-up animation-delay-300'
             )}
           >
-            包膜・犀牛皮・美容鍍膜，三大服務滿足不同需求。專業細節，完美呵護你的愛車。
+貼膜・鍍膜，兩大服務滿足不同需求。專業細節，完美呵護你的愛車。
           </p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-3xl mx-auto">
           {services.map((service, index) => (
             <Link
               key={service.title}
@@ -97,10 +92,16 @@ export function Services() {
               )}
               style={{ animationDelay: `${300 + index * 180}ms` }}
             >
-              {/* Icon Panel */}
-              <div className="relative h-56 md:h-64 overflow-hidden bg-gradient-to-br from-secondary via-secondary/60 to-background flex items-center justify-center transition-transform duration-700 group-hover:scale-105">
-                <service.icon className="w-16 h-16 md:w-20 md:h-20 text-primary/70" strokeWidth={1.25} />
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
+              {/* Photo Panel */}
+              <div className="relative h-56 md:h-64 overflow-hidden bg-secondary">
+                <Image
+                  src={service.image}
+                  alt={service.subtitle}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-black/10" />
               </div>
 
               {/* Content */}

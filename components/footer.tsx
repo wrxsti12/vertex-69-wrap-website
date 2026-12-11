@@ -3,9 +3,8 @@ import { MessageCircle, Phone, MapPin } from 'lucide-react'
 
 const footerLinks = {
   services: [
-    { label: '改色包膜', href: '/pricing' },
-    { label: '犀牛皮保護膜', href: '/pricing' },
-    { label: '美容 / 鍍膜', href: '/pricing' },
+    { label: '貼膜', href: '/services/wrap' },
+    { label: '鍍膜', href: '/pricing#coating' },
     { label: '查看完整報價', href: '/pricing' },
   ],
   support: [

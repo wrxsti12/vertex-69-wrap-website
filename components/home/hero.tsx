@@ -23,7 +23,7 @@ export function Hero() {
       {/* 英雄專屬背景 — 膜料實拍景深模糊，只在此區顯示 */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <Image
-          src="/brand/materials.jpg"
+          src="/brand/workshop-bg.jpg"
           alt=""
           fill
           priority
