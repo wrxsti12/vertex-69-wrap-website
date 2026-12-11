@@ -14,7 +14,7 @@ const services = [
     description: '改色膜、犀牛皮保護膜、全車彩貼，KSG、3M、LNPPF、膜研所等原廠膜料，為愛車打造專屬車色與防護。',
     href: '/services/wrap',
     plan: 'wrap',
-    image: '/brand/service-wrap.jpg',
+    image: '/brand/service-wrap-v3.jpg',
   },
   {
     icon: Sparkles,
@@ -23,7 +23,7 @@ const services = [
     description: '一般打蠟到單雙層鍍膜，從外觀到內裝，由內到外煥然一新。',
     href: '/pricing#coating',
     plan: 'detailing',
-    image: '/brand/service-coating.jpg',
+    image: '/brand/service-coating-v3.jpg',
   },
 ]
 

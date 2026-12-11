@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Palette, Shield, Layers, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -11,18 +12,22 @@ const options = [
     title: 'Color Change',
     subtitle: '改色膜',
     description: '百種顏色任君挑選，KSG、3M、LNPPF、膜研所等原廠膜料，為愛車打造專屬車色。',
+    image: '/brand/wrap-color-change.jpg',
   },
   {
     icon: Shield,
     title: 'Rhino Skin PPF',
     subtitle: '犀牛皮',
     description: '透明／消光／改色犀牛皮，抵禦石飛彈、刮痕與日曬，保護原廠烤漆歷久如新。',
+    image: '/brand/wrap-rhino-skin.jpg',
   },
   {
     icon: Layers,
     title: 'Full Graphic Wrap',
     subtitle: '全車彩貼',
     description: '客製化圖樣與配色，打造獨一無二的個性化外觀。',
+    image: '/brand/wrap-full-graphic.jpg',
+    objectPosition: 'center 68%',
   },
 ]
 
@@ -55,10 +60,17 @@ export function WrapOptions() {
               )}
               style={{ animationDelay: `${index * 180}ms` }}
             >
-              {/* Icon Panel */}
-              <div className="relative h-56 md:h-64 overflow-hidden bg-gradient-to-br from-secondary via-secondary/60 to-background flex items-center justify-center transition-transform duration-700 group-hover:scale-105">
-                <option.icon className="w-16 h-16 md:w-20 md:h-20 text-primary/70" strokeWidth={1.25} />
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
+              {/* Photo Panel */}
+              <div className="relative h-56 md:h-64 overflow-hidden bg-secondary">
+                <Image
+                  src={option.image}
+                  alt={option.subtitle}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  style={{ objectPosition: option.objectPosition ?? 'center' }}
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-black/10" />
               </div>
 
               {/* Content */}
